@@ -16,15 +16,27 @@ Besides the workspace's `.editor-layouts.json`, the panel (zoo, sazoo) keeps
 lane under SESSION · LAYOUTS (beside OVERVIEW). The hub keeps the file and names
 it after the session; nobody names it. A compaction keeps them, a fork takes a copy.
 
-A layout an agent makes goes there by default, not into `.editor-layouts.json`
-or a task's `.editor-layouts.<name>.json` — those only when the human names
-that place ("put it in the task's layouts").
+A layout an agent makes goes there by default. Only when the human names
+another place does it go there instead, through its own command — never by
+editing those shared files by hand:
+
+- "a host level layout", "a basedir layout": the workspace's `.editor-layouts.json`,
+  HOST · LAYOUTS — `host-layouts`
+- "into the task's layouts" (sazoo): the task's `.editor-layouts.<name>.json` — `task-layouts`
+- "an orb layout", "an orb level layout", in an orb: the orb's
+  `~/lifecheq/.editor-layouts.json`, ORB · LAYOUTS — `orb-layouts`
 
 ```bash
 zoo-cli session-layouts            # read them back: the JSON list
-zoo-cli session-layouts --path     # on the host: the file they are; edit it like any file
-zoo-cli session-layouts --set -    # the whole list rewritten, from stdin (in a box or an orb)
+zoo-cli session-layouts --put -    # one layout (or a list) from stdin, put in by name
+zoo-cli host-layouts --put -       # the same into the host's; task-layouts, orb-layouts alike
+zoo-cli session-layouts --path     # on the host: the session's file; edit it like any file
+zoo-cli session-layouts --set -    # the session's whole list rewritten, from stdin
 ```
+
+`--put` replaces the layout of the same name or adds it, and leaves every other
+layout in the file as it was; into the shared files it also makes absolute paths
+relative to the workspace, which is what VSCode needs.
 
 (`sazoo-cli` on the Lifecheq side.) Same format as below. In a session's layouts
 `filePath` may also be absolute, as the agent sees the file (simplest);
