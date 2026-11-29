@@ -1,6 +1,6 @@
 ---
 name: editor-layouts
-description: Knowledge about the save-editor-layout VS Code extension. Use when working with editor layouts, the .editor-layouts.json file, or bookmark management in VS Code.
+description: Knowledge about the save-editor-layout VS Code extension. Use when working with editor layouts, the .editor-layouts.json file, a session's layouts in the panel (`zoo-cli`/`sazoo-cli session-layouts`), or bookmark management in VS Code.
 ---
 
 # Editor Layouts
@@ -8,6 +8,28 @@ description: Knowledge about the save-editor-layout VS Code extension. Use when 
 Reference: https://github.com/eighttrigrams/vscode-plugins/tree/main/save-editor-layout
 
 The save-editor-layout VS Code extension saves and restores editor layouts. It persists data to `.editor-layouts.json` in the workspace root.
+
+## Where a layout goes: your session's layouts first
+
+Besides the workspace's `.editor-layouts.json`, the panel (zoo, sazoo) keeps
+**layouts per session**: each conversation has its own list, shown in the right
+lane under SESSION · LAYOUTS (beside OVERVIEW). The hub keeps the file and names
+it after the session; nobody names it. A compaction keeps them, a fork takes a copy.
+
+A layout an agent makes goes there by default, not into `.editor-layouts.json`
+or a task's `.editor-layouts.<name>.json` — those only when the human names
+that place ("put it in the task's layouts").
+
+```bash
+zoo-cli session-layouts            # read them back: the JSON list
+zoo-cli session-layouts --path     # on the host: the file they are; edit it like any file
+zoo-cli session-layouts --set -    # the whole list rewritten, from stdin (in a box or an orb)
+```
+
+(`sazoo-cli` on the Lifecheq side.) Same format as below. In a session's layouts
+`filePath` may also be absolute, as the agent sees the file (simplest);
+otherwise it is relative to the context's workspace root, the directory its
+`.editor-layouts.json` is in (`/workspace` in a box).
 
 ## JSON Data Structure
 
