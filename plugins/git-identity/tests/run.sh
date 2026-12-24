@@ -49,6 +49,11 @@ EOF'
 expect_rewritten 'trailing semicolon'    'git commit -m x;'
 expect_rewritten 'quoting hazard'        $'git commit -m "it\'s $HOME \\`ok\\` 100%"'
 
+expect_rewritten 'merge'                 'git merge --no-edit origin/feature'
+expect_rewritten 'pull'                  'cd /tmp/repo && git pull -q --no-edit'
+expect_rewritten 'revert'                'git -C /tmp/repo revert --no-edit abc123'
+
+expect_untouched 'merge-ish subcommand'  'git merge-base main HEAD'
 expect_untouched 'git log'               'git log --oneline -3'
 expect_untouched 'grep for commit'       'git log --grep commit'
 expect_untouched 'commit-ish subcommand' 'git commit-tree abc123'

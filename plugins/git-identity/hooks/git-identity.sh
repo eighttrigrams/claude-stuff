@@ -13,7 +13,8 @@ EMAIL='claude@eighttrigrams.net'
 # `git [global flags] commit` — the flag alternatives cover `-c k=v`, `-C dir`
 # and `--no-pager`, so an explicit identity or repo path still gets stamped.
 # The trailing class rejects `commit-tree` and friends.
-COMMITS='(^|[^[:alnum:]_./-])git([[:space:]]+(-[cC][[:space:]]*[^[:space:]]+|--[^[:space:]]+))*[[:space:]]+commit([^[:alnum:]_-]|$)'
+# `merge`, `pull` and `revert` make commits too, without saying so.
+COMMITS='(^|[^[:alnum:]_./-])git([[:space:]]+(-[cC][[:space:]]*[^[:space:]]+|--[^[:space:]]+))*[[:space:]]+(commit|merge|pull|revert)([^[:alnum:]_-]|$)'
 
 jq -c \
   --arg name "$NAME" \

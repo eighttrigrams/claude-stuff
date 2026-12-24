@@ -37,7 +37,7 @@
       "name": "git-identity",
       "source": "./plugins/git-identity",
       "description": "A PreToolUse hook that stamps the agent's git identity onto any Bash call that commits",
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "vscode-plugins",
